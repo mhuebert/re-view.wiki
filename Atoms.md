@@ -58,7 +58,7 @@ We chose `:print-it` to be the key for the watcher. This means we can stop watch
 
 Notice that the function we passed has four arguments.
 
-1. **key: the key we passed (`:print-it`)
+1. **key:** the key we passed (`:print-it`)
 2. **ref:** a reference to the atom itself
 3. **old-state:** the value of the atom before the change
 4. **new-state:** the value of the atom after the change
