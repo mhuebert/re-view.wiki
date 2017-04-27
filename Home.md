@@ -4,9 +4,9 @@
 
 ## Related Projects
 
-- [re-view-routing](/mhuebert/re-view-routing)
-- [re-view-hiccup](/mhuebert/re-view-hiccup)
-- [re-db](/mhuebert/re-db)
+- [Re-View Routing](/mhuebert/re-view-routing)
+- [Re-View Hiccup](/mhuebert/re-view-hiccup)
+- [Re-DB](/mhuebert/re-db)
 
 ## Components
 
