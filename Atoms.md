@@ -58,13 +58,10 @@ We chose `:print-it` to be the key for the watcher. This means we can stop watch
 
 Notice that the function we passed has four arguments.
 
-**key:** the key we passed (`:print-it`)
-
-**ref:** a reference to the atom itself
-
-**old-state:** the value of the atom before the change
-
-**new-state:** the value of the atom after the change
+1. **key: the key we passed (`:print-it`)
+2. **ref:** a reference to the atom itself
+3. **old-state:** the value of the atom before the change
+4. **new-state:** the value of the atom after the change
 
 Also, be warned: our function is called every time `swap!` or `reset!` is called on the atom, _even if the atom's value did not change_. But this is not a problem, because the function is passed the old state as well as the new state, so we can always compare them.
 
