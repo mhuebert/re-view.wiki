@@ -19,7 +19,7 @@ Read the value of the atom by using `@`.
 ;; => true
 ```
 
-Call `swap!` with an atom and a function. The atom's value will be changed to whatever the function returns.
+Call `swap!` with an atom and a function. The atom's value changes to whatever the function returns.
 
 ```
 (swap! favorite-number inc)
