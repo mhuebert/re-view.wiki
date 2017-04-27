@@ -10,5 +10,5 @@
 
 ## Components
 
-- [Re-View Material](/mhuebert/re-view-material)
-- [Re-View ProseMirror](/mhuebert/re-view-prosemirror)
+- [Re-View Material](/mhuebert/re-view-material) - views for Google's [Material Design Components](https://github.com/material-components/material-components-web)
+- [Re-View ProseMirror](/mhuebert/re-view-prosemirror) - rich text editor that (de)serializes to Markdown
