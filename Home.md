@@ -4,9 +4,9 @@
 
 ## Related Projects
 
-- [Re-View Routing](/mhuebert/re-view-routing)
-- [Re-View Hiccup](/mhuebert/re-view-hiccup)
-- [Re-DB](/mhuebert/re-db)
+- [Re-View Routing](/mhuebert/re-view-routing) - simple routing tools
+- [Re-View Hiccup](/mhuebert/re-view-hiccup) - parse [hiccup syntax](../Hiccup-Syntax), outputs React elements
+- [Re-DB](/mhuebert/re-db) - in-memory client-side database
 
 ## Components
 
