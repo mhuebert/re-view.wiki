@@ -2,7 +2,7 @@
 
 - [README](/mhuebert/re-view/blob/master/README.md)
 
-## Related Projects
+## Supporting Projects
 
 - [Re-View Routing](/mhuebert/re-view-routing) - simple routing tools
 - [Re-View Hiccup](/mhuebert/re-view-hiccup) - parse [hiccup syntax](../Hiccup-Syntax), output React elements
