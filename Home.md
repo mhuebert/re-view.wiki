@@ -15,5 +15,5 @@
 
 ## Explainers
 
-- [hiccup syntax](../Hiccup-Syntax), how we write HTML in Clojure
-- [atoms](../Atoms), things that change
+- [Hiccup Syntax](../Hiccup-Syntax)
+- [Atoms](../Atoms), things that change
