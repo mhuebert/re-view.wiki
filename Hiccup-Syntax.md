@@ -59,6 +59,14 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
   "Why are you advertising for " [:a {:href "https://www.apple.com"} "Apple?"] "They're not paying you."]
 ```
 
+**Using custom React components**
+
+To use React components that you have defined yourself or imported from a library, call the view function directly:
+
+```clj
+[:div (my-view-function {:label "Hello, world"})]
+```
+
 Now you know basic hiccup!
 
 ### Extras
