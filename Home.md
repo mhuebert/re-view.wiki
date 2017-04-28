@@ -5,7 +5,7 @@
 ## Related Projects
 
 - [Re-View Routing](/mhuebert/re-view-routing) - simple routing tools
-- [Re-View Hiccup](/mhuebert/re-view-hiccup) - parse [hiccup syntax](../Hiccup-Syntax), output React elements
+- [Re-View Hiccup](/mhuebert/re-view-hiccup) - parse [hiccup syntax](./Hiccup-Syntax), output React elements
 - [Re-DB](/mhuebert/re-db) - in-memory client-side database
 
 ## Components
@@ -15,5 +15,5 @@
 
 ## Explainers
 
-- [Hiccup: HTML in Clojure](../Hiccup-Syntax)
+- [Hiccup: HTML in Clojure](./Hiccup-Syntax)
 - [Atoms](../Atoms), things that change
