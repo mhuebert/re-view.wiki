@@ -56,7 +56,8 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
 
 ```clj
 [:p 
-  "Why are you advertising for " [:a {:href "https://www.apple.com"} "Apple?"] "They're not paying you."]
+  "Why are you advertising for " 
+  [:a {:href "https://www.apple.com"} "Apple?"] ]
 ```
 
 **Using custom React components**
