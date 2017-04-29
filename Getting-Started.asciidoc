@@ -15,8 +15,6 @@ ____
 If you don't know what `hiccup syntax` is, please read the link:Hiccup-Syntax[guide] before continuing.
 ____
 
-''''
-
 Create a view that returns a `div` with a 'hello, world!' greeting.
 
 ```clj
