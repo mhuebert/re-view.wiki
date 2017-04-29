@@ -22,18 +22,7 @@ Create a view that returns a `div` with a 'hello, world!' greeting.
   [:div "hello, world!"])
 ```
 
-Notice that we already have one parameter, the component itself (by convention, `this`). The component is always passed as the first argument.
-
-## Props
-
-If the first argument to a view is a Clojure **map** (eg. `{:name "Fred"}`), it is considered the component's https://facebook.github.io/react/docs/components-and-props.html[props]. Props can be looked up by keyword on the component itself (eg. `(:name this)`.
-
-Change the view to expect a `:name` prop, and include this in the greeting.
-
-```clj
-(defview say-hello [this]
-  [:div "hello, " (:name this) "!"]
-```
+Notice that we already have one parameter, the component itself (by convention, `this`). The component is always passed as the first argument. 
 
 ## Render to the page
 
@@ -45,46 +34,65 @@ Suppose we have the following `div` on our HTML page.
 <div id="my-app"></div>
 ```
 
-Let's render our element. Pass in a `:name` prop, to greet someone you know.
+How do we render our view to the page?
  
+```clj
+(v/render-to-element (say-hello) "my-app")
+```
+
+## Props
+
+If the first argument to a view is a Clojure **map** (eg. `{:name "Fred"}`), it is considered the component's https://facebook.github.io/react/docs/components-and-props.html[props]. Props can be looked up by keyword on the component itself (eg. `(:name this)`.
+
+Change the view to expect a `:name` prop, and include the name in the greeting.
+
+```clj
+(defview say-hello [this]
+  [:div "hello, " (:name this) "!"])
+```
+
+Render the component again, but this time pass in a `:name` prop. It should be a string, the name of someone you know.
+
 ```clj
 (v/render-to-element (say-hello {:name "fred"}) "my-app")
 ```
 
-We have created a view and passed it a `props` map, `{:name "fred"}`. There are three ways to read a prop key.
+We have created a view and passed it a `props` map, `{:name "fred"}`. There are three ways to read a prop key from the component (`this`).
 
 Keyword lookup:
 
 ```clj
 (defview say-hello [this]
-  (:name this))
+  [:div "hello, " (:name this) "!"])
 ```
 
 `get`:
 
 ```clj
 (defview say-hello [this]
-  (get this :name))
+  [:div "hello, " (get this :name) "!"])
 ```
 
-Via https://clojure.org/guides/destructuring[destructuring]:
+Via https://clojure.org/guides/destructuring[destructuring] in the args list:
 
 ```clj
 (defview say-hello [{:keys [name] :as this}]
-  name)
+  [:div "hello, " name "!"])
 ```
 
-We've seen how to read individual prop keys from the component. The `:view/props` key returns the props map itself. 
+We've seen how to read individual prop keys from the component. The `:view/props` key returns the props map itself.
 
-(defview say-hello [this]
- (:view/props this) ;; returns the props map, eg. `{:name "fred"}`
- ...)
+```clj
+...
+(:view/props this)
+;; => {:name "fred"}
+```
 
 ## Children
 
 If the first argument passed to a view is a map, it is considered the component's `props`. All other arguments are considered `children`, and are passed as additional arguments **after** the component itself.
 
-Instead of using a `:name` prop, let's pass our component a string, which will be treated as one of the component's `children`.
+Instead of using a `:name` prop, let's pass in a string, which will be treated as one of the component's `children`.
 
 First, modify the view to accept an additional argument:
 
@@ -93,7 +101,7 @@ First, modify the view to accept an additional argument:
   [:div "hello, " name "!"])
 ```
 
-Now, render the view again, but pass it a string instead of a props map:
+Render the view again, but pass a string instead of a props map:
 
 ```clj
 (v/render-to-element (say-hello "fred") "my-app")
@@ -101,24 +109,25 @@ Now, render the view again, but pass it a string instead of a props map:
 
 Note that `(say-hello "fred")` and `(say-hello {} "fred")` are equivalent, just as `[:div "fred"]` and `[:div {} "fred"]` are equivalent.
 
-In addition to being passed as additional arguments to the view's methods, we can also access the list of children via the `:view/children` key on the component.
+In addition to being passed as additional arguments to the view's methods, we can get the list of children via the `:view/children` key on the component.
 
-## Lifecycle methods 
+## Methods map
 
-`defview` accepts a methods map, immediately before the arguments list, for React https://facebook.github.io/react/docs/react-component.html#the-component-lifecycle[lifecycle methods].
-
-Methods are always called with the component itself (by convention, `this`) as the first argument. Children passed to the view are included as additional arguments.
+`defview` accepts a methods map, immediately before the arguments list. Methods are called with the component itself (by convention, `this`) as the first argument, and children as additional arguments (when present). Method names are converted to `camelCase`.
 
 ```clj
 (defview say-hello 
-  {:did-mount (fn [this] (println "Mounted!"))}
-  [this]
-  [:div "hello, world!"])
+  "Prints a greeting when clicked"
+  {:print-greeting (fn [this] (println (str "Hello, " (:name this) "!"))}
+  [this] 
+  [:div {:on-click (fn [e] (.printProps this))} "Print Greeting"])
 ```
 
-To save typing, we use shortcuts for lifecycle method names. Here they are:
+## Lifecycle methods 
 
-| Re-View name        | React Equivalent          |                                                                                                                                                                                               |
+React https://facebook.github.io/react/docs/react-component.html#the-component-lifecycle[lifecycle methods] are supported via the following shortcut keys:
+
+| Method key        | React equivalent          |                                                                                                                                                                                               |
 | ------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | :initial-state      | getInitialState           | Returns an initial value for the `:view/state` atom of the component. If `:initial-state` is a function, it is called with the component and its children. Other values are left untouched.   |
 | :will-mount         | componentWillMount        |                                                                                                                                                                                               |
@@ -129,7 +138,7 @@ To save typing, we use shortcuts for lifecycle method names. Here they are:
 | :did-update         | componentDidUpdate        |                                                                                                                                                                                               |
 | :will-unmount       | componentWillUnmount      |                                                                                                                                                                                               |                                                                             
 
-There are also two special keys we can add to the method map:
+There are two other special keys:
 
 | key           | React Equivalent |                                                                                                                                                                                                                              |
 | ------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -139,36 +148,27 @@ There are also two special keys we can add to the method map:
 | :display-name | displayName      | A friendly name for the component, which will show up in React Devtools.
 Re-View automatically supplies a display-name for all components, based on the name of the component and the immediate namespace it is defined in.  |
  
-## Additional methods
- 
-Functions included in the methods map will always be called with the component as the first argument, and then additional argument(s). Method names will be converted to `camelCase`. Be careful though, ClojureScript advanced compilation has a hard time figuring out these names. You need to use the super-alpha https://clojurescript.org/guides/externs#externs-inference[Externs Inference] to give a hint to the compiler that your component (eg. `this`) is a `React.Component`. Here's what that looks like:
- 
+
 ```clj
-(defview super-component 
-  {:random-color (fn [this]
-                   ;; returns color of your face if you screw up externs inference
-                   (rand-nth ["blue" "black" "green"]))}
-  [^js/React.Component this]
-  [:div {:style {:color (.randomColor this)}}])
-  
-``` 
- 
-See how we added a hint in the arguments list for `this`, in the function where we call the method. To use externs inference you also need to use the latest ClojureScript alpha and follow the https://clojurescript.org/guides/externs#externs-inference[guide]. 
+(defview say-hello 
+  "Prints a message when mounted"
+  {:did-mount (fn [this] (println "Mounted!"))}
+  [this]
+  [:div "hello, world!"])
+```
 
 ## State
 
-Re-View has two ways to manage your app's state.
+Re-View supports two ways of managing state.
 
 ### Local state
 
-To manage local state, the `:view/state` key on a component will return a Clojure link:Atoms[atom], unique to the component. When the value of this atom changes, the component will update (re-render). 
+The `:view/state` key on a component will return a Clojure link:Atoms[atom], unique to the component. When the value of this atom changes, the component will update (re-render). The initial value of the state atom is determined by the `:initial-state` key in the methods map, or `nil` if not present.
 
 ____
 If you're not sure what a Clojure atom is or how it works, please link:Atoms[read the guide].
 ____
 
-The initial value of the state atom will be whatever is defined by the `:initial-state` key in the methods map, or `nil`.
-
 ### Global state
 
-Re-View was written in tandem with [re-db](https://github.com/mhuebert/re-db), a tool for managing global state. When a view renders, we track which data is read from `re-db`, and update the view when that data changes.
+Re-View was written in tandem with [re-db](https://github.com/mhuebert/re-db), a tool for managing global state. When a view renders, we track which data is read from `re-db`, and update the view when that data changes. (Re-DB docs to follow)
