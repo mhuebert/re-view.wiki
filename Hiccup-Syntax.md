@@ -1,4 +1,4 @@
-(The [original](https://github.com/weavejester/hiccup) Hiccup generates HTML strings, whereas Re-View hiccup outputs React elements, so there are some differences.)
+(Note: the [original Hiccup](https://github.com/weavejester/hiccup) generates HTML strings, whereas re-view-hiccup outputs React elements, so there are some differences.)
 
 ## Get started with hiccup!
 
