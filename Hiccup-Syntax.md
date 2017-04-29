@@ -1,4 +1,4 @@
-_Learn how to write hiccup, to create [React](https://facebook.github.io/react/) elements using [re-view](https://github.com/mhuebert/re-view). (The [original](https://github.com/weavejester/hiccup) Hiccup was for generating HTML directly._)
+(The [original](https://github.com/weavejester/hiccup) Hiccup generates HTML strings, whereas Re-View hiccup outputs React elements, so there are some differences.)
 
 ## Get started with hiccup!
 
