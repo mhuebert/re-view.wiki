@@ -73,19 +73,27 @@ Add the class `red` to an empty `:div` element.
 [:div {:classes ["red"]}]
 ```
 
-Each method has a purpose. Using the element keyword is concise, but inflexible. With the `:class` and `:classes` attributes, we can add classes dynamically at runtime.
+Each method has a purpose. 
 
-```clj
-;; use :class for a single class string
+The keyword method is concise:
+
+```
+[:div.active]
+```
+
+The `:class` attribute is more flexible because we can choose the class at runtime, based on conditions:
+
+```
 [:div {:class (if active? "active" "inactive")}]
 
-;; use :classes to dynamically specify multiple classes.
-;; it's ok for items in the :classes vector to be nil.
-[:div {:classes [(when active? "bg-blue")
+The `:classes` key is most flexible. We can add multiple classes at runtime, based on conditions:
+
+```clj
+[:div {:classes [(when active? "active")
                  (when admin? "edit-mode")]}]
 ```
 
-Classes on the keyword and the `:class` / `:classes` attributes are combined.
+All classes will be combined:
 
 ```clj
 [:div.text-center {:class "text-shadow"
