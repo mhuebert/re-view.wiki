@@ -96,12 +96,14 @@ You can React elements in the body of a hiccup form:
 [:div (my-react-view {:label "Hello, world"})]
 ```
 
-You can **not** use react elements in the place of keywords.
+You **can't** use react elements in the place of keywords.
 
 ```clj
 ;; DOES NOT WORK
 [my-react-view {:label "Hello, world"}]
 ```
+
+## Lists and sequences 
 
 You can include lists and sequences in the body of an element. The following are valid and will render equivalently:
 
