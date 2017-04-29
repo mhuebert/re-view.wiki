@@ -1,6 +1,6 @@
 :toc:
 
-# Your First View 
+## Your First View 
 
 Include `re-view.core` like so:
 
