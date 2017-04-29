@@ -119,7 +119,7 @@ A component's methods map may contain any functions, not just lifecycle methods.
  
 See how we added a hint in the arguments list for `this`, in the function where we call the method. To use externs inference you also need to use the latest ClojureScript alpha and follow the [guide](https://clojurescript.org/guides/externs#externs-inference). 
 
-## Managing state
+## State
 
 Re-View has two ways to manage your app's state.
 
