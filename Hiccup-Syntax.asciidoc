@@ -59,19 +59,7 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
 
 ### Adding classes
 
-Add the class `red` to an empty `:div` element.
-
-```clj
-[:div.red]
-
-;; or 
-[:div {:class "red"}]
-
-;; or 
-[:div {:classes ["red"]}]
-```
-
-Each method has a purpose. 
+There are three ways to add classes, and each has a purpose. 
 
 The keyword method is concise:
 
