@@ -1,6 +1,8 @@
-(Note: the [original Hiccup](https://github.com/weavejester/hiccup) generates HTML strings, whereas re-view-hiccup outputs React elements, so there are some differences.)
+(Note: the https://github.com/weavejester/hiccup[original Hiccup] generates HTML strings, whereas re-view-hiccup outputs React elements, so there are some differences.)
 
-## Get started with hiccup!
+:toc:
+
+== Get started with hiccup!
 
 Create a div.
 
@@ -71,9 +73,9 @@ You can include any React component, not just those created with Re-View.
 
 Now you know basic hiccup!
 
-### Extras
+Read on for some additional tips.
 
-*Working with classes*
+== Working with classes
 
 Add a class to an element with the `:class` attribute.
 
@@ -100,7 +102,7 @@ It's okay for an item in the `:classes` vector to be nil. Use this for condition
 [:div {:classes ["red" (when active? "big-border")]}]
 ```
 
-*including lists*
+== Handling of lists and sequences
 
 You can include a list or sequence in the body of an element. 
 
