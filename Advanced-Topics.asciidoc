@@ -2,6 +2,4 @@
 
 ## Forced updates
 
-Views are rendered in a render loop using `requestAnimationFrame` in browsers that support it. 
-
-**`v/force-render`** forces a component to update on the next animation frame. **`v/force-render!`** forces an update immediately.
+Views are rendered in a render loop using `requestAnimationFrame` in browsers that support it. **`v/force-render`** forces a component to update on the next animation frame. **`v/force-render!`** forces an update immediately.
