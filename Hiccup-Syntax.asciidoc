@@ -61,7 +61,7 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
   "Why are you advertising for " [:a {:href "https://www.apple.com"} "Apple?"] ]
 ```
 
-== Using custom React components
+## Using custom React components
 
 To use components that you have defined yourself or imported from a library, call the view function directly:
 
@@ -75,7 +75,7 @@ Now you know basic hiccup!
 
 Read on for some additional tips.
 
-== Working with classes
+## Working with classes
 
 Add a class to an element with the `:class` attribute.
 
@@ -102,7 +102,7 @@ It's okay for an item in the `:classes` vector to be nil. Use this for condition
 [:div {:classes ["red" (when active? "big-border")]}]
 ```
 
-== Handling of lists and sequences
+## Handling of lists and sequences
 
 You can include a list or sequence in the body of an element. 
 
