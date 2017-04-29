@@ -65,8 +65,10 @@ Add the class `red` to an empty `:div` element.
 
 ```clj
 [:div.red]
+
 ;; or 
 [:div {:class "red"}]
+
 ;; or 
 [:div {:classes ["red"]}]
 ```
