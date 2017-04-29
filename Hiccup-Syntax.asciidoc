@@ -59,17 +59,34 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
   "Why are you advertising for " [:a {:href "https://www.apple.com"} "Apple?"] ]
 ```
 
-Add a class to an element with the `:class` attribute.
+### Adding classes to elements
+
+Add the class `red` to an empty `:div` element.
 
 ```clj
+[:div.red]
+;; or 
 [:div {:class "red"}]
+;; or 
+[:div {:classes ["red"]}]
 ```
 
-Add a vector of classes with the `:classes` attribute.
+There is a reason we have three ways to add a class to an element.
 
-```clj
-[:div {:classes ["red" "big-border"]}]
-```
+1. Use `:div.red` when the element should always have a class.
+2. Use the `:class` attribute to conditionally add a single class string.
+  ```clj
+  [:div {:class (if active? "active" "inactive")}]
+  ```
+3. Use the `:classes` attribute for specifying multiple, conditional classes.
+
+  ```clj
+  [:div {:classes [(when active? "bg-blue")
+                   (when admin? "edit-mode")]}]
+  ```
+
+ are three ways to specify classes.Add a vector of classes with the `:classes` attribute.
+
 
 It's okay to combine `:class`, `:classes` and additional classes on the element name.
 
