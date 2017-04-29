@@ -1,6 +1,6 @@
 :toc:
 
-If you're new to hiccup, check out the a link:Hiccup-Syntax-Guide[Hiccup Syntax Guide].
+If you're new to hiccup, check out the **link:Hiccup-Syntax-Guide[Hiccup Syntax Guide]**.
 
 == API
 
