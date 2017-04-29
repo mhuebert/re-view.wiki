@@ -137,11 +137,11 @@ React https://facebook.github.io/react/docs/react-component.html#the-component-l
 | :should-update      | shouldComponentUpdate     
 | :will-update        | componentWillUpdate       
 | :did-update         | componentDidUpdate        
-| :will-unmount       | componentWillUnmount      |                                                                                                                                                                                            |===
+| :will-unmount       | componentWillUnmount 
+                                                                                                                                                                                            |===
 
 
 There are two other special keys:
-
 
 
 ```clj
