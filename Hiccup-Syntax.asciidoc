@@ -71,34 +71,24 @@ Add the class `red` to an empty `:div` element.
 [:div {:classes ["red"]}]
 ```
 
-There is a reason we have three ways to add a class to an element.
-
-1. Use `:div.red` when the element should always have a class.
-2. Use the `:class` attribute to conditionally add a single class string.
-  ```clj
-  [:div {:class (if active? "active" "inactive")}]
-  ```
-3. Use the `:classes` attribute for specifying multiple, conditional classes.
-
-  ```clj
-  [:div {:classes [(when active? "bg-blue")
-                   (when admin? "edit-mode")]}]
-  ```
-
- are three ways to specify classes.Add a vector of classes with the `:classes` attribute.
-
-
-It's okay to combine `:class`, `:classes` and additional classes on the element name.
+Each method has a purpose. Using the element keyword is concise, but inflexible. With the `:class` and `:classes` attributes, we can add classes dynamically at runtime.
 
 ```clj
-[:div.text-center {:classes ["red" "big-border"]
-                   :class "text-shadow"}]
+;; use :class for a single class string
+[:div {:class (if active? "active" "inactive")}]
+
+;; use :classes to dynamically specify multiple classes.
+;; it's ok for items in the :classes vector to be nil.
+[:div {:classes [(when active? "bg-blue")
+                 (when admin? "edit-mode")]}]
 ```
 
-It's okay for an item in the `:classes` vector to be nil. Use this for conditional classes.
+Classes on the keyword and the `:class` / `:classes` attributes are combined.
 
 ```clj
-[:div {:classes ["red" (when active? "big-border")]}]
+[:div.text-center {:class "text-shadow"
+                   :classes ["red" "big-border"]}]
+;; => <div class="text-center text-shadow red big-border"></div>
 ```
 
 ## Include React components
