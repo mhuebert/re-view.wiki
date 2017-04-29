@@ -2,7 +2,7 @@
 
 == Beginner Walkthrough
 
-If you are new to hiccup, check out the a HiccupSyntax[getting started] guide.
+If you are new to hiccup, check out the a Hiccup-Syntax[getting started] guide.
 
 == API
 
