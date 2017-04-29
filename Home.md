@@ -1,6 +1,7 @@
 ## Docs
 
 - [Getting Started](Getting-Started)
+- [Advanced Topics](Advanced-Topics)
 
 ## Related Projects
 
