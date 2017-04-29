@@ -61,7 +61,7 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
   "Why are you advertising for " [:a {:href "https://www.apple.com"} "Apple?"] ]
 ```
 
-## Including React components
+## Include React components
 
 To use components that you have defined yourself or imported from a library, include the element directly in the body of the hiccup form:
 
