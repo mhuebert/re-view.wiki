@@ -125,7 +125,7 @@ To use custom methods with advanced compilation, read the link:Externs-Inference
 
 ## Lifecycle methods 
 
-React https://facebook.github.io/react/docs/react-component.html#the-component-lifecycle[lifecycle methods] are supported via the following shortcut keys:
+React https://facebook.github.io/react/docs/react-component.html#the-component-lifecycle[lifecycle methods] are supported via the following keys:
 
 |===
 | Method key        | React equivalent  |         
@@ -137,7 +137,7 @@ React https://facebook.github.io/react/docs/react-component.html#the-component-l
 | :should-update      | shouldComponentUpdate     
 | :will-update        | componentWillUpdate       
 | :did-update         | componentDidUpdate        
-| :will-unmount       | componentWillUnmount                                                                                                                                                                                         |
+| :will-unmount       | componentWillUnmount  |                                                                                                                                                                                     
 |===
 
 **Example:**
