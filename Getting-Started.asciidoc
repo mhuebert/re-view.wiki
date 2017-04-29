@@ -139,7 +139,7 @@ There are also two special keys we can add to the method map:
 | :display-name | displayName      | A friendly name for the component, which will show up in React Devtools.
 Re-View automatically supplies a display-name for all components, based on the name of the component and the immediate namespace it is defined in.  |
  
-## Your own methods
+## Additional methods
  
 Functions included in the methods map will always be called with the component as the first argument, and then additional argument(s). Method names will be converted to `camelCase`. Be careful though, ClojureScript advanced compilation has a hard time figuring out these names. You need to use the super-alpha https://clojurescript.org/guides/externs#externs-inference[Externs Inference] to give a hint to the compiler that your component (eg. `this`) is a `React.Component`. Here's what that looks like:
  
