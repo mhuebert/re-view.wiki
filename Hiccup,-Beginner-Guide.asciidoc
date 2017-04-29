@@ -1,7 +1,5 @@
 :toc:
 
-_Note: the https://github.com/weavejester/hiccup[original Hiccup] generates HTML strings, whereas re-view-hiccup outputs React elements, so there are some differences._
-
 ## Get started
 
 Create a div.
