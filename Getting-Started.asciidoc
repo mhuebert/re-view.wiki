@@ -137,12 +137,10 @@ React https://facebook.github.io/react/docs/react-component.html#the-component-l
 | :should-update      | shouldComponentUpdate     
 | :will-update        | componentWillUpdate       
 | :did-update         | componentDidUpdate        
-| :will-unmount       | componentWillUnmount                                                                                                                                                                                         |===
+| :will-unmount       | componentWillUnmount                                                                                                                                                                                         |
 |===
 
-
-There are two other special keys:
-
+**Example:**
 
 ```clj
 (defview say-hello 
@@ -151,6 +149,11 @@ There are two other special keys:
   [this]
   [:div "hello, world!"])
 ```
+
+There are two other special keys:
+
+
+
 
 ## State
 
@@ -174,4 +177,5 @@ Re-View was written in tandem with [re-db](https://github.com/mhuebert/re-db), a
 
 | :key          | key | A unique value for components which occur in lists. `:key` can be a keyword, which will be applied to the component's `props` map, a function, which will be passed the component and its children, a string, or number.
 | :display-name | displayName | A friendly name for the component, which will show up in React Devtools. Re-View automatically supplies a display-name for all components, based on the name of the component and the immediate namespace it is defined in.  
+|
 |===
