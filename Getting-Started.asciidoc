@@ -11,7 +11,11 @@ Include `re-view.core` like so:
 
 `defview` is a macro that returns a view which can be rendered to the page using `v/render-to-element`. Similar to `defn`, it expects a name, optional docstring, and arguments vector, followed by the body of the view, which should return valid link:Hiccup-Syntax[hiccup syntax] or a React element. 
 
-**note:** If you don't know what `hiccup syntax` is, please read the link:Hiccup-Syntax[guide] before continuing.
+____
+If you don't know what `hiccup syntax` is, please read the link:Hiccup-Syntax[guide] before continuing.
+____
+
+''''
 
 Create a view that returns a `div` with a 'hello, world!' greeting.
 
@@ -40,7 +44,7 @@ We created a view and passed it a string, "fred". This string was treated as a '
 
 ## Props
 
-Recall that in [hiccup syntax](https://github.com/mhuebert/re-view/wiki/Hiccup-Syntax), we can _optionally_ pass a map of attributes to an element (in React, we call these attributes `props`):
+Recall that in link:Hiccup-Syntax[hiccup syntax], we can _optionally_ pass a map of attributes to an element (in React, we call these attributes `props`):
 
 ```clj
 ;; element without attributes:
@@ -50,7 +54,7 @@ Recall that in [hiccup syntax](https://github.com/mhuebert/re-view/wiki/Hiccup-S
 [:label {:for "first-name"} "Name"]
 ```
 
-Similarly, if you pass a Clojure map as the first argument to a view, it will be treated as the component's [props](https://facebook.github.io/react/docs/components-and-props.html) map. We read keys from the prop map by using `get` on the component itself.
+Similarly, if you pass a Clojure map as the first argument to a view, it will be treated as the component's https://facebook.github.io/react/docs/components-and-props.html[props] map. We read keys from the prop map by using `get` on the component itself.
   
 Modify the component to expect a `:color` key in the props map. Add a `:style` map on the `div`'s props to color the greeting text.
 
@@ -61,7 +65,7 @@ Modify the component to expect a `:color` key in the props map. Add a `:style` m
 
 See how we used `(get this :color)` to read a prop key from the component?
 
-You can also use [destructuring](https://clojure.org/guides/destructuring) to get prop keys from the component. Here's what that looks like:
+You can also use https://clojure.org/guides/destructuring[destructuring] to get prop keys from the component. Here's what that looks like:
 
 ```clj
 (defview say-hello [{:keys [color]}] 
@@ -78,7 +82,7 @@ We've seen how to read individual prop keys from the component. The `:view/props
 
 ## Lifecycle methods 
 
-_Oops,_ we withheld information. There is another difference between `defview` and `defn`. You can pass a Clojure map to `defview`, immediately before the arguments list, and include React [lifecycle methods](https://facebook.github.io/react/docs/react-component.html#the-component-lifecycle). These methods will be called at the appropriate time during the component's life. Methods are always called with the component itself (by convention, `this`) as the first argument. Children passed to the view are included as additional arguments.
+_Oops,_ we withheld information. There is another difference between `defview` and `defn`. You can pass a Clojure map to `defview`, immediately before the arguments list, and include React https://facebook.github.io/react/docs/react-component.html#the-component-lifecycle[lifecycle methods]. These methods will be called at the appropriate time during the component's life. Methods are always called with the component itself (by convention, `this`) as the first argument. Children passed to the view are included as additional arguments.
 
 To save typing, we use shortcuts for lifecycle method names. Here they are:
 
@@ -105,7 +109,7 @@ Re-View automatically supplies a display-name for all components, based on the n
  
 ## Additional methods and keys
  
-A component's methods map may contain any functions, not just lifecycle methods. These methods will always be called with the component as the first argument, and then additional argument(s). Method names will be converted to `camelCase`, as they are defined on the component itself in javascript-land. Be careful though, ClojureScript advanced compilation has a hard time figuring out these names. You need to use the super-alpha [Externs Inference](https://clojurescript.org/guides/externs#externs-inference) to give a hint to the compiler that your component (eg. `this`) is a `React.Component`. Here's what that looks like:
+A component's methods map may contain any functions, not just lifecycle methods. These methods will always be called with the component as the first argument, and then additional argument(s). Method names will be converted to `camelCase`, as they are defined on the component itself in javascript-land. Be careful though, ClojureScript advanced compilation has a hard time figuring out these names. You need to use the super-alpha https://clojurescript.org/guides/externs#externs-inference[Externs Inference] to give a hint to the compiler that your component (eg. `this`) is a `React.Component`. Here's what that looks like:
  
 ```clj
 (defview super-component 
@@ -117,7 +121,7 @@ A component's methods map may contain any functions, not just lifecycle methods.
   
 ``` 
  
-See how we added a hint in the arguments list for `this`, in the function where we call the method. To use externs inference you also need to use the latest ClojureScript alpha and follow the [guide](https://clojurescript.org/guides/externs#externs-inference). 
+See how we added a hint in the arguments list for `this`, in the function where we call the method. To use externs inference you also need to use the latest ClojureScript alpha and follow the https://clojurescript.org/guides/externs#externs-inference[guide]. 
 
 ## State
 
@@ -125,7 +129,11 @@ Re-View has two ways to manage your app's state.
 
 ### Local state
 
-To manage local state, the `:view/state` key on a component will return a Clojure [atom](https://github.com/mhuebert/re-view/wiki/Atoms), unique to the component. When the value of this atom changes, the component will update (re-render). If you're not sure what a Clojure atom is or how it works, please [read the guide](https://github.com/mhuebert/re-view/wiki/Atoms).
+To manage local state, the `:view/state` key on a component will return a Clojure link:Atoms[atom], unique to the component. When the value of this atom changes, the component will update (re-render). 
+
+____
+If you're not sure what a Clojure atom is or how it works, please link:Atoms[read the guide].
+____
 
 The initial value of the state atom will be whatever is defined by the `:initial-state` key in the methods map, or `nil`.
 
