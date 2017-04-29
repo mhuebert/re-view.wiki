@@ -19,7 +19,7 @@ If you're new to hiccup, check out the **link:Hiccup-Syntax-Guide[Hiccup Syntax 
 
 = Syntax Notes
 
-== Attributes 
+=== Attributes 
 
 Unlike React, we support `:for` and `:class` attributes, instead of `:html-for`, and `:className`. This is to be more consistent with HTML syntax (vs. the javascript DOM api).
 
@@ -27,7 +27,7 @@ The `:classes` attribute accepts a collection (eg. a vector or set) of classes, 
 
 Use dashed prop and style keys, eg. `:font-size`; keys are converted to `camelCase` as necessary (`data-` and `aria-` attributes remain hyphenated as required by React).
 
-== Element names
+=== Element names
 
 Element names must be keywords, and support CSS selector syntax for adding IDs and classes. If no element name is provided, a `div` is returned. For example:
 
