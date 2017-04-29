@@ -1,6 +1,8 @@
+:toc:
+
 (Note: the https://github.com/weavejester/hiccup[original Hiccup] generates HTML strings, whereas re-view-hiccup outputs React elements, so there are some differences.)
 
-:toc:
+
 
 == Get started with hiccup!
 
