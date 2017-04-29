@@ -3,3 +3,14 @@
 ## Forced updates
 
 Views are rendered in a render loop using `requestAnimationFrame` in browsers that support it. **`v/force-render`** forces a component to update on the next animation frame. **`v/force-render!`** forces an update immediately.
+
+## Mixins
+
+Mixins are https://facebook.github.io/react/blog/2016/07/13/mixins-considered-harmful.html[deliberately] not supported. **`v/compseq`** composes functions to execute sequentially on the same arguments, so you can compose lifecycle methods. Example:
+
+```
+(defview my-app 
+  {:did-mount (v/compseq register-view focus-input)}
+  [this]
+  ...)
+```
