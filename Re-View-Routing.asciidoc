@@ -17,7 +17,7 @@ toc::[]
 
 ## Example
 
-Call `re-view-routing/on-location-change` with a listener that writes the current location to `re-db`. Views that read the current route will automatically re-render when it changes.
+Create a listener that writes the current location to `re-db`. Views that read the current route will automatically re-render when it changes.
     
 ```clj 
 (ns my-app.core 
