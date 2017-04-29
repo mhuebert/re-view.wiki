@@ -7,13 +7,18 @@
 
 == Things to know
 
-- Unlike React, we support `:for` and `:class` attributes, instead of `:html-for`, and `:className`. This is to be more consistent with HTML syntax (vs. the javascript DOM api).
-- The `:classes` attribute accepts a collection (eg. a vector or set) of classes, which are joined and concatenated to other supplied classes.
-- Use dashed prop and style keys, eg. `:font-size`; keys are converted to `camelCase` as necessary (`data-` and `aria-` attributes remain hyphenated as required by React).
-- Element names must be keywords, and support CSS selector syntax for adding IDs and classes. If no element name is provided, a `div` is returned. For example:
+Unlike React, we support `:for` and `:class` attributes, instead of `:html-for`, and `:className`. This is to be more consistent with HTML syntax (vs. the javascript DOM api).
+
+The `:classes` attribute accepts a collection (eg. a vector or set) of classes, which are joined and concatenated to other supplied classes.
+
+Use dashed prop and style keys, eg. `:font-size`; keys are converted to `camelCase` as necessary (`data-` and `aria-` attributes remain hyphenated as required by React).
+
+Element names must be keywords, and support CSS selector syntax for adding IDs and classes. If no element name is provided, a `div` is returned. For example:
     `[:span#hello.red]` is equivalent to `[:span {:id "hello", :class "red"}]`
     `[:#hello]` is equivalent to `[:div {:id "hello"}]` 
-- Anything in the second position of a hiccup vector that is not a Clojure `map` is passed as a child element.   
-- `cljsjs.react` and `cljsjs.react.dom` namespaces are required, but not included. They must be provided separately. You can use any version of React you like. We only expect `React.createElement` to be in the global environment.
+
+Anything in the second position of a hiccup vector that is not a Clojure `map` is passed as a child element.   
+
+`cljsjs.react` and `cljsjs.react.dom` namespaces are required, but not included. They must be provided separately. You can use any version of React you like. We only expect `React.createElement` to be in the global environment.
   
 It is not necessary to use the official `cljsjs` package. You can create your own bundle (eg. with webpack or rollup) and include it in `:foreign-libs`, as long as you specify that it provides `"cljsjs.react"` and `"cljsjs.react.dom"`. See [Packaging Foreign Dependencies](https://clojurescript.org/reference/packaging-foreign-deps).
