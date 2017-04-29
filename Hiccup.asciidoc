@@ -9,6 +9,8 @@
 ----
 (ns my-app.core 
   (:require [re-view-hiccup.core :as hiccup]))
+
+(hiccup/element [:div {:style {:color "red"}} "Hello, world!"])
 ----
 
 
