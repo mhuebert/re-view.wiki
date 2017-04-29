@@ -1,4 +1,4 @@
-= Document Title
+
 :toc:
 :toc-placement: preamble
 
