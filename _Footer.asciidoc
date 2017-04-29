@@ -1,2 +1,1 @@
-https://github.com/mhuebert/re-view[Wiki Home]
-https://github.com/mhuebert/re-view[Re-View]
+Re-View https://github.com/mhuebert/re-view[Wiki] • https://github.com/mhuebert/re-view[Source] • https://re-view.matt.is[Website]
