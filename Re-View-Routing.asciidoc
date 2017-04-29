@@ -24,7 +24,7 @@ Create a listener that writes the current location to `re-db`. Views that read t
   (:require [re-view-routing :as routing]
             [re-view.core :as v :refer [defview]]
             [re-db.d :as d]))
-            
+```
 (routing/on-location-change 
   (fn [location] 
     (d/transact! [(assoc location :db/id :route/location)])))
