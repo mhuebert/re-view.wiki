@@ -1,8 +1,6 @@
 :toc:
 
-== Beginner Walkthrough
-
-If you are new to hiccup, check out the a link:Hiccup-Syntax[getting started] guide.
+If you're new to hiccup, check out the a link:Hiccup-Syntax-Guide[Hiccup Syntax Guide].
 
 == API
 
