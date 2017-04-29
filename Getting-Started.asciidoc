@@ -118,7 +118,7 @@ In addition to being passed as additional arguments to the view's methods, we ca
   "Prints a greeting when clicked"
   {:print-greeting (fn [this] (println (str "Hello, " (:name this) "!"))}
   [this] 
-  [:div {:on-click (fn [e] (.printProps this))} "Print Greeting"])
+  [:div {:on-click (fn [e] (.printGreeting this))} "Print Greeting"])
 ```
 
 To use custom methods with advanced compilation, read the link:Externs-Inference[externs inference guide].
