@@ -59,7 +59,7 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
   "Why are you advertising for " [:a {:href "https://www.apple.com"} "Apple?"] ]
 ```
 
-### Adding classes to elements
+### Add classes
 
 Add the class `red` to an empty `:div` element.
 
