@@ -90,10 +90,17 @@ All classes will be combined:
 
 ## Include React components
 
-You can include any valid react element in the body of a hiccup form:
+You can React elements in the body of a hiccup form:
 
 ```clj
 [:div (my-react-view {:label "Hello, world"})]
+```
+
+You can **not** use react elements in the place of keywords.
+
+```clj
+;; DOES NOT WORK
+[my-react-view {:label "Hello, world"}]
 ```
 
 You can include lists and sequences in the body of an element. The following are valid and will render equivalently:
