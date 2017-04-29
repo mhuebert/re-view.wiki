@@ -7,7 +7,7 @@ toc::[]
 
 ## API
 
-`routing/on-location-change` calls a listener function when the browser's location changes. The listener is passed a location map consisting of the current `:path` (string), `:segments` (vector), and `:query` (map). Options may be passed in the second parameter:
+**`routing/on-location-change`** calls a listener function when the browser's location changes. The listener is passed a location map consisting of the current `:path` (string), `:segments` (vector), and `:query` (map). Options may be passed in the second parameter:
    
 - `:intercept-clicks?` (boolean, `true`): For _click_ events on local links, prevent page reload & use history navigation instead.
 - `:fire-now?` (boolean, `true`): in addition to listening for changes, fire callback immediately with current parsed route. Useful for populating app state before the initial render.
