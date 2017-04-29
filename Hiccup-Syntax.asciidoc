@@ -2,18 +2,18 @@
 
 _Note: the https://github.com/weavejester/hiccup[original Hiccup] generates HTML strings, whereas re-view-hiccup outputs React elements, so there are some differences._
 
-== Get started with hiccup!
+## Get started with hiccup!
 
 Create a div.
 
-----
+```clj
 [:div]
-----
+```
 
 Add the class 'red'.
-----
+```clj
 [:div.red]
-----
+```
 
 Add the ID 'my-app'.
 ```clj
@@ -61,7 +61,7 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
   "Why are you advertising for " [:a {:href "https://www.apple.com"} "Apple?"] ]
 ```
 
-**Using custom React components**
+== Using custom React components
 
 To use components that you have defined yourself or imported from a library, call the view function directly:
 
