@@ -59,20 +59,6 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
   "Why are you advertising for " [:a {:href "https://www.apple.com"} "Apple?"] ]
 ```
 
-## Include React components
-
-You can include any valid react element, directly in the body of the hiccup form:
-
-```clj
-[:div (my-react-view {:label "Hello, world"})]
-```
-
-**Now you know basic hiccup!**
-
-Read on for some extra tips.
-
-## Working with classes
-
 Add a class to an element with the `:class` attribute.
 
 ```clj
@@ -98,19 +84,27 @@ It's okay for an item in the `:classes` vector to be nil. Use this for condition
 [:div {:classes ["red" (when active? "big-border")]}]
 ```
 
-## Handling of lists and sequences
+## Include React components
 
-You can include a list or sequence in the body of an element. 
+You can include any valid react element in the body of a hiccup form:
 
-This:
 ```clj
+[:div (my-react-view {:label "Hello, world"})]
+```
+
+You can include lists and sequences in the body of an element. The following are valid and will render equivalently:
+
+```clj
+
 [:div (for [n [1 2 3]]
         [:span n]))]
-```
 
-Is equivalent to:
-```clj
+[:div (map (fn [n] [:span n]) [1 2 3])]
+
+[:div '([:span 1] [:span 2] [:span 3])]
+
 [:div [:span 1] [:span 2] [:span 3]]
+
 ```
 
-This only works for Clojure seqs and lists, *not* for vectors or sets.
+(Remember, this only works for Clojure seqs and lists, *not* vectors or sets.)
