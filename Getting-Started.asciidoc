@@ -61,21 +61,21 @@ Keyword lookup:
 
 ```clj
 (defview say-hello [this]
-  [:div "hello, " (:name this) "!"])
+  ... (:name this) ...)
 ```
 
 `get`:
 
 ```clj
 (defview say-hello [this]
-  [:div "hello, " (get this :name) "!"])
+  ... (get this :name) ...)
 ```
 
 Via https://clojure.org/guides/destructuring[destructuring] in the args list:
 
 ```clj
 (defview say-hello [{:keys [name] :as this}]
-  [:div "hello, " name "!"])
+  ... name ...)
 ```
 
 We've seen how to read individual prop keys from the component. The `:view/props` key returns the props map itself.
