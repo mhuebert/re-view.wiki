@@ -1,6 +1,6 @@
 ## Docs
 
-- [README](/mhuebert/re-view/blob/master/README.md)
+- [Getting Started](Getting-Started)
 
 ## Related Projects
 
