@@ -25,6 +25,8 @@ Element names must be keywords, and support CSS selector syntax for adding IDs a
 
 Anything in the second position of a hiccup vector that is not a Clojure `map` is passed as a child element.   
 
+=== React Dependencies
+
 `cljsjs.react` and `cljsjs.react.dom` namespaces are required, but not included. They must be provided separately. You can use any version of React you like. We only expect `React.createElement` to be in the global environment.
   
 It is not necessary to use the official `cljsjs` package. You can create your own bundle (eg. with webpack or rollup) and include it in `:foreign-libs`, as long as you specify that it provides `"cljsjs.react"` and `"cljsjs.react.dom"`. See [Packaging Foreign Dependencies](https://clojurescript.org/reference/packaging-foreign-deps).
