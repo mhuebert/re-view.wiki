@@ -61,15 +61,15 @@ Create a paragraph with a sentence of text which includes a link to Apple's webs
   "Why are you advertising for " [:a {:href "https://www.apple.com"} "Apple?"] ]
 ```
 
-## Using custom React components
+## Including React components
 
-To use components that you have defined yourself or imported from a library, call the view function directly:
+To use components that you have defined yourself or imported from a library, include the element directly in the body of the hiccup form:
 
 ```clj
-[:div (my-view-function {:label "Hello, world"})]
+[:div (my-react-view {:label "Hello, world"})]
 ```
 
-You can include any React component, not just those created with Re-View.
+You can include any valid React element.
 
 Now you know basic hiccup!
 
