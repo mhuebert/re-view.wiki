@@ -11,10 +11,6 @@ Include `re-view.core` like so:
 
 **`defview`** is a macro that returns a view. Similar to `defn`, it expects a name, optional docstring, and arguments vector, followed by the body of the view, which should return valid link:Hiccup-Syntax[hiccup syntax] or a React element. 
 
-When a view is called, it returns a React Element.
-
-**`re-view.core/render-to-element`** renders a React Element to a DOM element on the page. You can provide the ID of the DOM element you wish to target, or the element itself.
-
 ____
 If you don't know what `hiccup syntax` is, please read the link:Hiccup-Syntax[guide] before continuing.
 ____
@@ -28,9 +24,11 @@ Create a view that returns a `div` with a 'hello, world!' greeting.
 
 Notice that we already have one parameter, the component itself (by convention, `this`). The component is always passed as the first argument. 
 
+When a view is called, it returns a https://facebook.github.io/react/docs/rendering-elements.html[React element].
+
 ## Render to the page
 
-**`v/render-to-element`** renders a view, given the ID of an element on the page.  
+**`re-view.core/render-to-element`** renders an React element to the page, given a DOM element or the ID of an element on the page.
 
 Suppose we have the following `div` on our HTML page.
 
