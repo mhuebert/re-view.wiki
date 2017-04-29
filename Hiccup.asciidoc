@@ -1,9 +1,11 @@
+= Document Title
 :toc:
+:toc-placement: preamble
 
 ''''
 If you're new to hiccup, check out the **link:Hiccup-Syntax-Guide[Hiccup Syntax Guide]**.
 
-toc::[]
+
 
 # API
 
