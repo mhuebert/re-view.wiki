@@ -22,65 +22,99 @@ Create a view that returns a `div` with a 'hello, world!' greeting.
   [:div "hello, world!"])
 ```
 
-Notice that we already have one parameter, `this`. The component itself is always passed as the first argument to the view.
+Notice that we already have one parameter, the component itself (by convention, `this`). The component is always passed as the first argument.
 
-Add another parameter to the view, so that you can pass the view the name of a person to greet.
+## Props
+
+If the first argument to a view is a Clojure **map** (eg. `{:name "Fred"}`), it is considered the component's https://facebook.github.io/react/docs/components-and-props.html[props]. Props can be looked up by keyword on the component itself (eg. `(:name this)`.
+
+Change the view to expect a `:name` prop, and include this in the greeting.
 
 ```clj
-(defview say-hello [this name] 
+(defview say-hello [this]
+  [:div "hello, " (:name this) "!"]
+```
+
+## Render to the page
+
+**`v/render-to-element`** renders a view, given the ID of an element on the page.  
+
+Suppose we have the following `div` on our HTML page.
+
+```html
+<div id="my-app"></div>
+```
+
+Let's render our element. Pass in a `:name` prop, to greet someone you know.
+ 
+```clj
+(v/render-to-element (say-hello {:name "fred"}) "my-app")
+```
+
+We have created a view and passed it a `props` map, `{:name "fred"}`. There are three ways to read a prop key.
+
+Keyword lookup:
+
+```clj
+(defview say-hello [this]
+  (:name this))
+```
+
+`get`:
+
+```clj
+(defview say-hello [this]
+  (get this :name))
+```
+
+Via https://clojure.org/guides/destructuring[destructuring]:
+
+```clj
+(defview say-hello [{:keys [name] :as this}]
+  name)
+```
+
+We've seen how to read individual prop keys from the component. The `:view/props` key returns the props map itself. 
+
+(defview say-hello [this]
+ (:view/props this) ;; returns the props map, eg. `{:name "fred"}`
+ ...)
+
+## Children
+
+If the first argument passed to a view is a map, it is considered the component's `props`. All other arguments are considered `children`, and are passed as additional arguments **after** the component itself.
+
+Instead of using a `:name` prop, let's pass our component a string, which will be treated as one of the component's `children`.
+
+First, modify the view to accept an additional argument:
+
+```clj
+(defview say-hello [this name]
   [:div "hello, " name "!"])
 ```
 
-Render the view to the element on the page with the id "my-app". Greet someone you know.
- 
+Now, render the view again, but pass it a string instead of a props map:
+
 ```clj
 (v/render-to-element (say-hello "fred") "my-app")
 ```
 
-We created a view and passed it a string, "fred". This string was treated as a 'child' of the view, and passed as the second argument to the view. 
+Note that `(say-hello "fred")` and `(say-hello {} "fred")` are equivalent, just as `[:div "fred"]` and `[:div {} "fred"]` are equivalent.
 
-
-## Props
-
-Recall that in link:Hiccup-Syntax[hiccup syntax], we can _optionally_ pass a map of attributes to an element (in React, we call these attributes `props`):
-
-```clj
-;; element without attributes:
-[:label "First Name"]
-
-;; element with attributes:
-[:label {:for "first-name"} "Name"]
-```
-
-Similarly, if you pass a Clojure map as the first argument to a view, it will be treated as the component's https://facebook.github.io/react/docs/components-and-props.html[props] map. We read keys from the prop map by using `get` on the component itself.
-  
-Modify the component to expect a `:color` key in the props map. Add a `:style` map on the `div`'s props to color the greeting text.
-
-```clj
-(defview say-hello [this name] 
-  [:div {:style {:color (get this :color)}} "hello, " name "!"])
-```
-
-See how we used `(get this :color)` to read a prop key from the component?
-
-You can also use https://clojure.org/guides/destructuring[destructuring] to get prop keys from the component. Here's what that looks like:
-
-```clj
-(defview say-hello [{:keys [color]}] 
-  [:div {:style {:color color}} "hello, " name "!"])
-```
-  
-Render the component again, passing "red" as the `:color` prop.
-
-```clj 
-(v/render-to-element (say-hello {:color "red"}))
-```  
-  
-We've seen how to read individual prop keys from the component. The `:view/props` key returns the props map itself. The `:view/children` key returns a list of the component's children. This is useful when you want to create a higher-order component, and pass props or children down to a child view. 
+In addition to being passed as additional arguments to the view's methods, we can also access the list of children via the `:view/children` key on the component.
 
 ## Lifecycle methods 
 
-_Oops,_ we withheld information. There is another difference between `defview` and `defn`. You can pass a Clojure map to `defview`, immediately before the arguments list, and include React https://facebook.github.io/react/docs/react-component.html#the-component-lifecycle[lifecycle methods]. These methods will be called at the appropriate time during the component's life. Methods are always called with the component itself (by convention, `this`) as the first argument. Children passed to the view are included as additional arguments.
+`defview` accepts a methods map, immediately before the arguments list, for React https://facebook.github.io/react/docs/react-component.html#the-component-lifecycle[lifecycle methods].
+
+Methods are always called with the component itself (by convention, `this`) as the first argument. Children passed to the view are included as additional arguments.
+
+```clj
+(defview say-hello 
+  {:did-mount (fn [this] (println "Mounted!"))}
+  [this]
+  [:div "hello, world!"])
+```
 
 To save typing, we use shortcuts for lifecycle method names. Here they are:
 
@@ -105,9 +139,9 @@ There are also two special keys we can add to the method map:
 | :display-name | displayName      | A friendly name for the component, which will show up in React Devtools.
 Re-View automatically supplies a display-name for all components, based on the name of the component and the immediate namespace it is defined in.  |
  
-## Additional methods and keys
+## Your own methods
  
-A component's methods map may contain any functions, not just lifecycle methods. These methods will always be called with the component as the first argument, and then additional argument(s). Method names will be converted to `camelCase`, as they are defined on the component itself in javascript-land. Be careful though, ClojureScript advanced compilation has a hard time figuring out these names. You need to use the super-alpha https://clojurescript.org/guides/externs#externs-inference[Externs Inference] to give a hint to the compiler that your component (eg. `this`) is a `React.Component`. Here's what that looks like:
+Functions included in the methods map will always be called with the component as the first argument, and then additional argument(s). Method names will be converted to `camelCase`. Be careful though, ClojureScript advanced compilation has a hard time figuring out these names. You need to use the super-alpha https://clojurescript.org/guides/externs#externs-inference[Externs Inference] to give a hint to the compiler that your component (eg. `this`) is a `React.Component`. Here's what that looks like:
  
 ```clj
 (defview super-component 
