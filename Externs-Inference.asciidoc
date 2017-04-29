@@ -1,6 +1,6 @@
 ClojureScript's advanced compilation has trouble handling the names of custom methods defined on a component. 
 
-Using the https://clojurescript.org/guides/externs#externs-inference[Externs Inference], we can add compiler hints to indicate that your component (eg. `this`) is a `js/React.Component`. Here's what that looks like:
+Using https://clojurescript.org/guides/externs#externs-inference[Externs Inference], we can add compiler hints to indicate that your component (eg. `this`) is a `js/React.Component`. Here's what that looks like:
  
 ```clj
 (defview super-component 
