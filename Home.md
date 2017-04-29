@@ -2,6 +2,8 @@
 
 - [Getting Started](Getting-Started)
 - [Advanced Topics](Advanced-Topics)
+- [Routing](Re-View-Routing)
+- [Hiccup Syntax](Hiccup-Syntax)
 
 ## Related Projects
 
