@@ -127,6 +127,7 @@ To use custom methods with advanced compilation, read the link:Externs-Inference
 
 React https://facebook.github.io/react/docs/react-component.html#the-component-lifecycle[lifecycle methods] are supported via the following shortcut keys:
 
+|=============
 | Method key        | React equivalent          |                                                                                                                                                                                               |
 | ------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | :initial-state      | getInitialState           | Returns an initial value for the `:view/state` atom of the component. If `:initial-state` is a function, it is called with the component and its children. Other values are left untouched.   |
@@ -136,7 +137,7 @@ React https://facebook.github.io/react/docs/react-component.html#the-component-l
 | :should-update      | shouldComponentUpdate     |                                                                                                                                                                                               |
 | :will-update        | componentWillUpdate       |                                                                                                                                                                                               |
 | :did-update         | componentDidUpdate        |                                                                                                                                                                                               |
-| :will-unmount       | componentWillUnmount      |                                                                                                                                                                                               |                                                                             
+| :will-unmount       | componentWillUnmount      |                                                                                                                                                                                               |============                                                                 
 
 There are two other special keys:
 
