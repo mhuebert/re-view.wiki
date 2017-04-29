@@ -12,7 +12,7 @@ https://github.com/mhuebert/re-view-routing[re-view-routing] provides an API to 
 `routing/parse-path` returns the location map for a path (useful for server environments).
 
 
-### Example with Re-View
+## Example
 
 Call `re-view-routing/on-location-change` with a listener that writes the current location to `re-db`. Views that read the current route will automatically re-render when it changes.
     
