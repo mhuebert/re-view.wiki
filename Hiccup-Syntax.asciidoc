@@ -29,14 +29,12 @@ Create an empty text input element.
 ```
 
 Make the input a [controlled component](https://facebook.github.io/react/docs/forms.html#controlled-components) by specifying a value.
-
 ```clj
 [:input {:type "text" 
          :value "Hello"}]
 ```
 
 You'll want to change the value, so specify an `onChange` callback. **hint:** in Hiccup we use dashes instead of camelCase.
-
 ```clj
 [:input {:type "text" 
          :value "Hello"
@@ -77,14 +75,15 @@ Each method has a purpose.
 
 The keyword method is concise:
 
-```
+```clj
 [:div.active]
 ```
 
 The `:class` attribute is more flexible because we can choose the class at runtime, based on conditions:
 
-```
+```clj
 [:div {:class (if active? "active" "inactive")}]
+```
 
 The `:classes` key is most flexible. We can add multiple classes at runtime, based on conditions:
 
