@@ -3,7 +3,7 @@
 
 https://github.com/mhuebert/re-view-routing[re-view-routing] provides an API to listen for changes to a browser's location, and parses routes into Clojure data structures that are easy to understand. We think of the current route as 'just another fact' for views to read and react to. 
 
-:toc::[]
+toc::[]
 
 ## API
 
