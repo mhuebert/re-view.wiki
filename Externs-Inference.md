@@ -1,4 +1,6 @@
-ClojureScript advanced compilation has a hard time handling the names of custom methods on a view. You need to use the super-alpha https://clojurescript.org/guides/externs#externs-inference[Externs Inference] to give a hint to the compiler that your component (eg. `this`) is a `React.Component`. Here's what that looks like:
+ClojureScript's advanced compilation has trouble handling the names of custom methods defined on a component. 
+
+Using the super-alpha https://clojurescript.org/guides/externs#externs-inference[Externs Inference], we can give hints to the compiler that your component (eg. `this`) is a `React.Component`. Here's what that looks like:
  
 ```clj
 (defview super-component 
@@ -10,4 +12,6 @@ ClojureScript advanced compilation has a hard time handling the names of custom 
   
 ``` 
  
-See how we added a hint in the arguments list for `this`, in the function where we call the method. To use externs inference you also need to use the latest ClojureScript alpha and follow the https://clojurescript.org/guides/externs#externs-inference[guide]. 
+See how we added a hint in the arguments list for `this`, in the function where we call the method. 
+
+To use externs inference you need to use a recent ClojureScript alpha version, and follow the https://clojurescript.org/guides/externs#externs-inference[guide]. 
