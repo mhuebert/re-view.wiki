@@ -11,10 +11,6 @@ Include `re-view.core` like so:
 
 **`defview`** is a macro that returns a view. Similar to `defn`, it expects a name, optional docstring, and arguments vector, followed by the body of the view, which should return valid link:Hiccup-Syntax[hiccup syntax] or a React element. 
 
-____
-If you don't know what `hiccup syntax` is, please read the link:Hiccup-Syntax[guide] before continuing.
-____
-
 Create a view that returns a `div` with a 'hello, world!' greeting.
 
 ```clj
