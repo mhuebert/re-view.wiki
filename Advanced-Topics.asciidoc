@@ -44,7 +44,7 @@ In addition to keys in the `props` map, we can also look up the following additi
 **:view/children** returns the list of children passed to the component.+
 **:view/state** returns the state atom for the component (it is created when looked up for the first time).
 
-## Custom keys in the methods map
+## Component methods & advanced compilation
 
 Items defined in the method map should be accessed via Clojure's host interop syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")` if you want to use https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation]. Keys are added via `(set! (.-someCustomKey the-element))` behind the scenes specifically to be recognized by the Closure Compiler; if you try to access them by string (via `aset` or `goog.object/get`), you will have problems and fun with error messages like "**zf** is not defined on *b*"!
 
