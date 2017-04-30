@@ -3,9 +3,7 @@
 
 ## Advanced compilation
 
-For trouble-free https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation], items defined in the method map should be accessed in camelCase via Clojure's host interop syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")`. 
-
-(Keys are added via `set!` for Closure Compiler compatibility, so trying to read them by string via `aset` or `goog.object/get` will fail.)
+For trouble-free https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation], items defined in the method map should be accessed in camelCase with dot syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")`, **not** using `aset` or `goog.object/get` (keys are added via `set!` for Closure Compiler compatibility, so trying to read them by string will fail).
 
 ## Keys on the component
 
