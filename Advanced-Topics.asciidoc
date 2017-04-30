@@ -20,3 +20,33 @@ Views are updated in a render loop using `requestAnimationFrame` in browsers tha
 **`v/force-render`** updates a component on the next animation frame. +
 **`v/force-render!`** updates a component immediately (https://facebook.github.io/react/docs/react-component.html#forceupdate[forceUpdate]). +
 **`v/flush!`** executes pending updates immediately.
+
+## Keys on the component
+
+Re-View components implement https://cljs.github.io/api/cljs.core/ILookup[ILookup] for succinct access to items in the props map. Because a component is always passed as the first argument to all of its methods, we can read the props we need by destructuring on `this`, pass in child elements as additional arguments, and still have access to the component itself:
+
+```clj
+(defview Post
+  {:custom-method (fn [] ...)}
+  [{:keys [title] :as this} & body]
+  [:div {:on-click (.customMethod this)} 
+    [:.bold title] 
+    body])
+...
+(Post {:title "First post!"} 
+   [:p "Welcome to ..."]
+   [:p "We have..."])
+```
+
+In addition to keys in the `props` map, we can also look up the following additional properties on `this`:
+
+**:view/props** returns the props map itself (eg. to pass down to a child component).+
+**:view/children** returns the list of children passed to the component.+
+**:view/state** returns the state atom for the component (it is created when looked up for the first time).
+
+## Custom keys in the methods map
+
+Items defined in the method map should be accessed via Clojure's host interop syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")` if you want to use https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation]. Keys are added via `(set! (.-someCustomKey the-element))` behind the scenes specifically to be recognized by the Closure Compiler; if you try to access them by string (via `aset` or `goog.object/get`), you will have problems and fun with error messages like "**zf** is not defined on *b*"!
+
+
+
