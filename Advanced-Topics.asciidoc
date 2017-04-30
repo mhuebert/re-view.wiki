@@ -46,9 +46,9 @@ In addition to keys in the `props` map, we can also look up the following additi
 
 ## Advanced compilation
 
-For trouble-free https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation], items defined in the method map should be accessed with camelCase, via Clojure's host interop syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")`. 
+For trouble-free https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation], items defined in the method map should be accessed in camelCase via Clojure's host interop syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")`. 
 
-Keys are added via `(set! (.-someCustomKey the-element))` behind the scenes specifically to be recognized by the Closure Compiler; if you try to access them by string (via `aset` or `goog.object/get`), you will have problems and fun with error messages like "**zf** is not defined on *b*"!
+Keys are added via `set!` for Closure Compiler compatibility, so trying to read them by string via `aset` or `goog.object/get` will call forth error messages like "**zf** is not defined on *b*"!
 
 
 
