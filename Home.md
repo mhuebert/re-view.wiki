@@ -1,9 +1,9 @@
 ## Docs
 
 - [Getting Started](Getting-Started)
-- [Advanced Topics](Advanced-Topics)
 - [Routing](Re-View-Routing)
 - [Hiccup Syntax](Hiccup-Syntax)
+- [Advanced Topics](Advanced-Topics)
 
 ## Related Projects
 
