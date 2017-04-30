@@ -111,7 +111,7 @@ In addition to being passed as additional arguments to the view's methods, we ca
 
 ## Methods map
 
-`defview` accepts a methods map, immediately before the arguments list. Methods are called with the component itself (by convention, `this`) as the first argument, and children as additional arguments (when present). Method names are converted to `camelCase`.
+`defview` accepts a methods map, immediately before the arguments list. Methods are called with the component itself (by convention, `this`) as the first argument, and children as additional arguments (when present). Keys are converted to `camelCase` and should be accessed using host interop syntax on the component (eg. `(.-someProperty this)` or `(.someFunction this)`.
 
 ```clj
 (defview say-hello 
@@ -120,8 +120,6 @@ In addition to being passed as additional arguments to the view's methods, we ca
   [this] 
   [:div {:on-click (fn [e] (.printGreeting this))} "Print Greeting"])
 ```
-
-To use custom methods with advanced compilation, read the link:Externs-Inference[externs inference guide].
 
 ## Lifecycle methods 
 
