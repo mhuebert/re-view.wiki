@@ -1,25 +1,11 @@
 :toc:
 
-## Mixins
 
-Mixins are https://facebook.github.io/react/blog/2016/07/13/mixins-considered-harmful.html[not supported] by `defview`. 
+## Advanced compilation
 
-**`v/compseq`** composes functions to execute sequentially on the same arguments, useful for composing lifecycle methods:
+For trouble-free https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation], items defined in the method map should be accessed in camelCase via Clojure's host interop syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")`. 
 
-```
-(defview my-app 
-  {:did-mount (v/compseq register-view focus-input)}
-  [this]
-  ...)
-```
-
-## Render Loop and forceUpdate
-
-Views are updated in a render loop using `requestAnimationFrame` in browsers that support it. 
-
-**`v/force-render`** updates a component on the next animation frame. +
-**`v/force-render!`** updates a component immediately (https://facebook.github.io/react/docs/react-component.html#forceupdate[forceUpdate]). +
-**`v/flush!`** executes pending updates immediately.
+(Keys are added via `set!` for Closure Compiler compatibility, so trying to read them by string via `aset` or `goog.object/get` will fail.)
 
 ## Keys on the component
 
@@ -44,11 +30,25 @@ In addition to keys in the `props` map, we can also look up the following additi
 **:view/children** returns the list of children passed to the component. +
 **:view/state** returns the state atom for the component (it is created when looked up for the first time).
 
-## Advanced compilation
+## Mixins
 
-For trouble-free https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation], items defined in the method map should be accessed in camelCase via Clojure's host interop syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")`. 
+Mixins are https://facebook.github.io/react/blog/2016/07/13/mixins-considered-harmful.html[not supported] by `defview`. 
 
-(Keys are added via `set!` for Closure Compiler compatibility, so trying to read them by string via `aset` or `goog.object/get` will fail.)
+**`v/compseq`** composes functions to execute sequentially on the same arguments, useful for composing lifecycle methods:
 
+```
+(defview my-app 
+  {:did-mount (v/compseq register-view focus-input)}
+  [this]
+  ...)
+```
+
+## Render Loop and forceUpdate
+
+Views are updated in a render loop using `requestAnimationFrame` in browsers that support it. 
+
+**`v/force-render`** updates a component on the next animation frame. +
+**`v/force-render!`** updates a component immediately (https://facebook.github.io/react/docs/react-component.html#forceupdate[forceUpdate]). +
+**`v/flush!`** executes pending updates immediately.
 
 
