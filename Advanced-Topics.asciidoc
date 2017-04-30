@@ -3,7 +3,7 @@
 
 ## Advanced compilation
 
-For trouble-free https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation], items defined in the method map should be accessed in camelCase with dot syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")`, **not** using `aset` or `goog.object/get` (keys are added via `set!` for Closure Compiler compatibility, so trying to read them by string will fail).
+For trouble-free https://github.com/clojure/clojurescript/wiki/Advanced-Compilation[advanced compilation], items defined in the method map should be accessed in camelCase with dot syntax (eg. `(.-someProperty this)` or `(.someFunction this "my-arg")`, **not** using `aset` or `goog.object/get`. Keys are added via `set!` for Closure Compiler compatibility, so trying to read them by string will fail.
 
 ## Keys on the component
 
@@ -22,9 +22,9 @@ Re-View components implement https://cljs.github.io/api/cljs.core/ILookup[ILooku
    [:p "We have..."])
 ```
 
-In addition to keys in the `props` map, we can also look up the following additional properties on `this`:
+We can also `get` three additional keys on `this`:
 
-**:view/props** returns the props map itself (eg. to pass down to a child component). +
+**:view/props** returns the entire props map (eg. to pass down to a child component). +
 **:view/children** returns the list of children passed to the component. +
 **:view/state** returns the state atom for the component (it is created when looked up for the first time).
 
