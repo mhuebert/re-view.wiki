@@ -40,19 +40,19 @@ How do we render our view to the page?
 
 ## Props
 
-If the first argument to a view is a Clojure **map** (eg. `{:name "Fred"}`), it is considered the component's https://facebook.github.io/react/docs/components-and-props.html[props]. Props can be looked up by keyword on the component itself (eg. `(:name this)`.
+Render the component again, but this time pass it a map containing the `:name` (a string) of someone you know.
 
-Change the view to expect a `:name` prop, and include the name in the greeting.
+```clj
+(v/render-to-element (say-hello {:name "fred"}) "my-app")
+```
+
+If the first argument to a view is a Clojure **map** (eg. `{:name "fred"}`), it is considered the component's https://facebook.github.io/react/docs/components-and-props.html[props]. Props can be looked up by keyword on the component itself (eg. `(:name this)`.
+
+Change the view to include the `:name` prop in the greeting text.
 
 ```clj
 (defview say-hello [this]
   [:div "hello, " (:name this) "!"])
-```
-
-Render the component again, but this time pass in a `:name` prop. It should be a string, the name of someone you know.
-
-```clj
-(v/render-to-element (say-hello {:name "fred"}) "my-app")
 ```
 
 We have created a view and passed it a `props` map, `{:name "fred"}`. There are three ways to read a prop key from the component (`this`).
@@ -78,40 +78,27 @@ Via https://clojure.org/guides/destructuring[destructuring] in the args list:
   ... name ...)
 ```
 
-We've seen how to read individual prop keys from the component. The `:view/props` key returns the props map itself.
-
-```clj
-...
-(:view/props this)
-;; => {:name "fred"}
-```
-
 ## Children
 
 If the first argument passed to a view is a map, it is considered the component's `props`. All other arguments are considered `children`, and are passed as additional arguments **after** the component itself.
 
-Instead of using a `:name` prop, let's pass in a string, which will be treated as one of the component's `children`.
-
-First, modify the view to accept an additional argument:
-
-```clj
-(defview say-hello [this name]
-  [:div "hello, " name "!"])
-```
-
-Render the view again, but pass a string instead of a props map:
+Render the component again, but this time pass it a name directly, as a string, instead of inside a `props` map.
 
 ```clj
 (v/render-to-element (say-hello "fred") "my-app")
 ```
 
-Note that `(say-hello "fred")` and `(say-hello {} "fred")` are equivalent, just as `[:div "fred"]` and `[:div {} "fred"]` are equivalent.
+To read the string, modify the view to accept a second argument, which will be the string you passed in. Update the greeting text to use this value. 
 
-In addition to being passed as additional arguments to the view's methods, we can get the list of children via the `:view/children` key on the component.
+```clj
+(defview say-hello [this name]
+  [:div "hello, " name "!"])
+```
+Remember, the first argument to the view function always the component itself (`this`), and that's where we read `props` keys. All other arguments are passed as additional arguments. `(say-hello "fred")` and `(say-hello {} "fred")` are equivalent, just as `[:div "fred"]` and `[:div {} "fred"]` are equivalent.
 
 ## Methods map
 
-`defview` accepts a methods map, immediately before the arguments list. Methods are called with the component itself (by convention, `this`) as the first argument, and children as additional arguments (when present). Keys are converted to `camelCase` and should be accessed using host interop syntax on the component (eg. `(.-someProperty this)` or `(.someFunction this)`.
+`defview` accepts a methods map, immediately before the arguments list. Methods are called with the component itself (by convention, `this`) as the first argument, and children as additional arguments (when present). Keys are converted to `camelCase` and should be accessed using dot syntax on the component (eg. `(.-someProperty this)` or `(.someFunction this)`.
 
 ```clj
 (defview say-hello 
