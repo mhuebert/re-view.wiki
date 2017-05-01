@@ -51,7 +51,7 @@ If the first argument to a view is a Clojure **map** (eg. `{:name "fred"}`), it 
 
 How do we read the `:name` prop from the component?
 
-```
+```clj
 (:name this)
 ;; or 
 (get this :name)
