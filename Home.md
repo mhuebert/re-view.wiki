@@ -4,13 +4,7 @@
 - [Routing](Re-View-Routing)
 - [Hiccup Syntax](Hiccup-Syntax)
 - [Advanced Topics](Advanced-Topics)
-
-## Project Pages
-
-- [Re-View](/mhuebert/re-view)
-- [Re-View Routing](/mhuebert/re-view-routing)
-- [Re-View Hiccup](/mhuebert/re-view-hiccup)
-- [Re-DB](/mhuebert/re-db)
+- [Source](/mhuebert/re-view) 
 
 ## View Libraries
 
@@ -21,3 +15,8 @@
 
 - [Hiccup](./Hiccup-Syntax), HTML in Clojure
 - [Atoms](../Atoms), things that change
+
+## Related Projects
+
+- [Re-DB](/mhuebert/re-db)
+
