@@ -18,10 +18,6 @@ Create a view that returns a `div` with a 'hello, world!' greeting.
   [:div "hello, world!"])
 ```
 
-Notice that we already have one parameter, the component itself (by convention, `this`). The component is always passed as the first argument. 
-
-When a view is called, it returns a https://facebook.github.io/react/docs/rendering-elements.html[React element].
-
 ## Render to the page
 
 **`re-view.core/render-to-element`** renders an React element to the page, given a DOM element or the ID of an element on the page.
@@ -46,7 +42,15 @@ Render the component again, but this time pass it a map containing the `:name` (
 (v/render-to-element (say-hello {:name "fred"}) "my-app")
 ```
 
-If the first argument to a view is a Clojure **map** (eg. `{:name "fred"}`), it is considered the component's https://facebook.github.io/react/docs/components-and-props.html[props]. Props can be looked up by keyword on the component itself (eg. `(:name this)`.
+If the first argument to a view is a Clojure **map** (eg. `{:name "fred"}`), it is considered the component's https://facebook.github.io/react/docs/components-and-props.html[props]. Props can be looked up by keyword on the component itself (eg. `(:name this)`. The component is **always** passed as the first argument to a view. 
+
+How do we read the `:name` prop from the component?
+
+```
+(:name this)
+;; or 
+(get this :name)
+```
 
 Change the view to include the `:name` prop in the greeting text.
 
@@ -55,23 +59,9 @@ Change the view to include the `:name` prop in the greeting text.
   [:div "hello, " (:name this) "!"])
 ```
 
-We have created a view and passed it a `props` map, `{:name "fred"}`. There are three ways to read a prop key from the component (`this`).
+We have created a view and passed it a `props` map, `{:name "fred"}`. We accessed the `:name` prop by reading it from the component, which is passed in as the first argument to the view. 
 
-Keyword lookup:
-
-```clj
-(defview say-hello [this]
-  ... (:name this) ...)
-```
-
-`get`:
-
-```clj
-(defview say-hello [this]
-  ... (get this :name) ...)
-```
-
-Via https://clojure.org/guides/destructuring[destructuring] in the args list:
+There is one more way to read prop keys from the component. That is, Clojure https://clojure.org/guides/destructuring[destructuring]:
 
 ```clj
 (defview say-hello [{:keys [name] :as this}]
@@ -80,7 +70,7 @@ Via https://clojure.org/guides/destructuring[destructuring] in the args list:
 
 ## Children
 
-If the first argument passed to a view is a map, it is considered the component's `props`. All other arguments are considered `children`, and are passed as additional arguments **after** the component itself.
+If the first argument passed to a view is a map, it is considered the component's `props`. All other arguments are considered `children`, and passed as additional arguments **after** the component.
 
 Render the component again, but this time pass it a name directly, as a string, instead of inside a `props` map.
 
@@ -88,13 +78,13 @@ Render the component again, but this time pass it a name directly, as a string, 
 (v/render-to-element (say-hello "fred") "my-app")
 ```
 
-To read the string, modify the view to accept a second argument, which will be the string you passed in. Update the greeting text to use this value. 
+Now modify the view to accept a second argument, which will contain the string you passed in. Update the greeting text to use this value. 
 
 ```clj
 (defview say-hello [this name]
   [:div "hello, " name "!"])
 ```
-Remember, the first argument to the view function always the component itself (`this`), and that's where we read `props` keys. All other arguments are passed as additional arguments. `(say-hello "fred")` and `(say-hello {} "fred")` are equivalent, just as `[:div "fred"]` and `[:div {} "fred"]` are equivalent.
+Remember, the first argument to the view function always the component itself (`this`), and that's where we read `props` keys. All other arguments are passed in afterwards. `(say-hello "fred")` and `(say-hello {} "fred")` are equivalent, just as `[:div "fred"]` and `[:div {} "fred"]` are equivalent.
 
 ## Methods map
 
