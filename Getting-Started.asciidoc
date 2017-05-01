@@ -2,7 +2,11 @@
 
 ## Your First View 
 
-Include `re-view.core` like so:
+Add re-view to your `:dependencies` in `project.clj`:
+
+![badge](https://img.shields.io/clojars/v/re-view.svg)
+
+Require `re-view.core` like so:
 
 ```clj
 (ns my-app.core 
