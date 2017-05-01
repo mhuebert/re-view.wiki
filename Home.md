@@ -1,10 +1,11 @@
+[Source on GitHub](/mhuebert/re-view) 
+
 ## Docs
 
 - [Getting Started](Getting-Started)
 - [Routing](Re-View-Routing)
 - [Hiccup Syntax](Hiccup-Syntax)
 - [Advanced Topics](Advanced-Topics)
-- [Source](/mhuebert/re-view) 
 
 ## View Libraries
 
