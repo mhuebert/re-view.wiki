@@ -6,6 +6,7 @@ Add re-view to your `:dependencies` in `project.clj`:
 
 image::https://img.shields.io/clojars/v/re-view.svg[badge]
 
+
 Require `re-view.core` like so:
 
 ```clj
